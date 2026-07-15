@@ -15,7 +15,7 @@ func SetupLogger(env string) (*zap.Logger, error) {
 	config := zap.NewDevelopmentConfig()
 	config.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
 
-	log, err := config.Build()
+	log, err := config.Build(zap.AddStacktrace(zapcore.ErrorLevel))
 	if err != nil {
 		return nil, err
 	}

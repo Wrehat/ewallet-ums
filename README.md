@@ -28,21 +28,34 @@ flowchart TD
 ## 📈 UMS Progress Tracker
 
 ### ✅ Yang Sudah Dibuat (Done)
+
 - [x] Inisialisasi Project dari `ewallet-framework`
 - [x] Konfigurasi Workspace & Import Path Renaming
 - [x] Health Check Endpoint (HTTP GET /health) dengan Ping DB MySQL
-
-### 🎯 Target Selanjutnya (Up Next)
-- [ ] Migrasi Database (Tabel `users`)
-- [ ] API Register User (Bcrypt Password Hashing)
-- [ ] API Login User (Generate JWT Token)
-- [ ] JWT Middleware & Endpoint Logout
-- [ ] Refresh Token mechanism
-- [ ] Validasi Token Endpoint (gRPC Server)
+- [x] Migrasi Database (Tabel `users` & `user_sessions`)
+- [x] API Register User (Bcrypt Password Hashing)
+- [x] API Login User (Generate JWT Token & Session DB)
+- [x] JWT Middleware & API Logout (Revoke Session DB)
+- [x] API Refresh Token (Refresh & Sync expiry)
+- [x] API Validasi Token Internal via gRPC Server
 
 ---
 
-## 🚀 Cara Menjalankan Aplikasi Lokal
+## 🚀 Port & Endpoint Reference
+
+* **HTTP Server (Router: Gin):** `http://localhost:8080`
+  * `POST /api/v1/user/register` - Registrasi User Baru
+  * `POST /api/v1/user/login` - Login & Dapatkan Token
+  * `DELETE /api/v1/user/logout` - Logout (Membutuhkan Bearer Auth)
+  * `PUT /api/v1/user/refresh-token` - Refresh Access Token
+  * `GET /health` - Liveness & Database Ping
+* **gRPC Server:** `localhost:9090`
+  * Service: `tokenValidation.TokenValidation`
+  * Method: `ValidateToken`
+
+---
+
+## 💻 Cara Menjalankan Aplikasi Lokal
 
 1. Pastikan Docker Desktop menyala di lokal kamu.
 2. Jalankan database menggunakan Docker Compose di root folder:

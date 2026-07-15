@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/Wrehat/ewallet-ums/internal/domain"
+	"github.com/Wrehat/ewallet-ums/pkg/response"
 	"github.com/gin-gonic/gin"
 )
 
@@ -21,14 +22,9 @@ func (h *HealthHandler) HealthCheck(c *gin.Context) {
 
 	ctx := c.Request.Context()
 	if err := h.uc.Check(ctx); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{
-			"status": "unhealthy",
-			"error":  "connection failed",
-		})
+		response.JSON(c, http.StatusInternalServerError, "internal server error", nil)
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{
-		"status": "healthy",
-	})
+	response.JSON(c, http.StatusOK, "healthy", nil)
 }

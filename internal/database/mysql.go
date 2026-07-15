@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/Wrehat/ewallet-ums/internal/domain"
 	"go.uber.org/zap"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
@@ -14,6 +15,8 @@ import (
 func SetupDB(dsn string, log *zap.Logger) (*gorm.DB, error) {
 	logger := zapgorm2.New(log)
 	logger.SetAsDefault()
+	logger.IgnoreRecordNotFoundError = true
+	logger.SlowThreshold = 500 * time.Millisecond
 
 	db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{
 		Logger: logger,
@@ -40,5 +43,9 @@ func SetupDB(dsn string, log *zap.Logger) (*gorm.DB, error) {
 	}
 
 	log.Info("success connect database")
+
+	if err := db.AutoMigrate(&domain.User{}, &domain.UserSession{}); err != nil {
+		return nil, fmt.Errorf("failed migrate table : %v", err)
+	}
 	return db, nil
 }

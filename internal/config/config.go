@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"log"
 
 	"github.com/knadh/koanf/parsers/dotenv"
@@ -13,7 +14,17 @@ type AppConfig struct {
 	AppEnv      string `koanf:"APP_ENV"`
 	AppPort     string `koanf:"APP_PORT"`
 	AppGrpcPort string `koanf:"APP_GRPC_PORT"`
-	DbURI       string `koanf:"DB_URI"`
+	DbHost      string `koanf:"DB_HOST"`
+	DbPort      string `koanf:"DB_PORT"`
+	DbUser      string `koanf:"DB_USER"`
+	DbPassword  string `koanf:"DB_PASSWORD"`
+	DbName      string `koanf:"DB_NAME"`
+	JWTSecret   string `koanf:"JWT_SECRET"`
+}
+
+func (c *AppConfig) DSN() string {
+	return fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8mb4&parseTime=True&loc=Local",
+		c.DbUser, c.DbPassword, c.DbHost, c.DbPort, c.DbName)
 }
 
 func SetupConfig() *AppConfig {
@@ -37,7 +48,12 @@ func SetupConfig() *AppConfig {
 		AppEnv:      "development",
 		AppPort:     "8080",
 		AppGrpcPort: "9090",
-		DbURI:       "user:password@tcp(127.0.0.1:3306)/ewallet?charset=utf8mb4&parseTime=True&loc=Local",
+		DbHost:      "127.0.0.1",
+		DbPort:      "3306",
+		DbUser:      "root",
+		DbPassword:  "password",
+		DbName:      "ewallet",
+		JWTSecret:   "[ENCRYPTION_KEY]",
 	}
 
 	// Unmarshal to struct go
