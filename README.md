@@ -1,5 +1,10 @@
 # User Management Service (UMS) - E-Wallet
 
+![Go Version](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat-square&logo=go&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-Clean-orange?style=flat-square)
+![gRPC](https://img.shields.io/badge/gRPC-Enabled-green?style=flat-square)
+
 Backend service for E-Wallet User Management built in Go. This service handles user registration, authentication (JWT), token validation (via gRPC server), and user sessions.
 
 ## 🏗️ Service Role in System
